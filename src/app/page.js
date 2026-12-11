@@ -1,28 +1,6 @@
 import Image from "next/image";
 import Header from "@/components/Header";
-
-
-const productos = [
-  {
-    name: "Espresso",
-    description: "Café intenso y aromático.",
-    price: "$2.500",
-    image: "/images/espresso.jpeg"
-  },
-  {
-    name: "Cappuccino",
-    description: "Café, leche cremosa y espuma.",
-    price: "$3.500",
-    image: "/images/cappuccino.jpeg"
-  },
-  {
-    name: "Medialunas",
-    description: "Pastelería artesanal recién horneada.",
-    price: "$1.800",
-    image: "/images/medialunas.jpeg"
-  }
-];
-
+import ProductMenu from "@/components/ProductMenu";
 
 export default function Home() {
   return (
@@ -134,52 +112,7 @@ export default function Home() {
 
 
       {/* MENU */}
-      <section id="menu" className="bg-[#eee5da] px-8 md:px-20 py-24">
-        <div className="text-center mb-14">
-          <span className="text-amber-800 uppercase tracking-widest text-sm">
-            Para disfrutar
-          </span>
-
-          <h2 className="text-4xl font-bold mt-4">
-            Nuestros favoritos
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {productos.map((producto) => (
-
-            <article
-              key={producto.name}
-              className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={producto.image}
-                  alt={producto.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-
-              <div className="p-7">
-                <h3 className="text-2xl font-bold">
-                  {producto.name}
-                </h3>
-
-                <p className="text-stone-600 mt-3">
-                  {producto.description}
-                </p>
-
-                <p className="text-amber-800 font-bold text-xl mt-6">
-                  {producto.price}
-                </p>
-              </div>
-            </article>
-
-          ))}
-        </div>
-      </section>
+      <ProductMenu />
 
 
       {/* CONTACTO */}
