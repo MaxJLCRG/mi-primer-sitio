@@ -221,6 +221,7 @@ html {
   overflow: visible;
 }
 
+/* Imagen compacta en celular. */
 .product-detail-image {
   height: 170px;
   max-height: 190px;
