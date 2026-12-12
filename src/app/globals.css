@@ -164,3 +164,69 @@ html {
     transition: none;
   }
 }
+
+
+/* FICHAS EXPANDIBLES DE PRODUCTOS */
+
+.product-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 18, 14, 0);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transition: background 350ms ease, backdrop-filter 350ms ease;
+}
+
+.product-overlay-visible {
+  background: rgba(24, 18, 14, 0.72);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.product-detail {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: #faf7f2;
+  border-radius: 22px;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: scale(0.08);
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 300ms ease;
+}
+
+.product-detail-expanded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 767px) {
+  .product-detail {
+    max-height: calc(100dvh - 32px);
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-overlay,
+  .product-detail {
+    transition: none;
+  }
+
+  .product-detail {
+    transform: none;
+    opacity: 1;
+  }
+
+  .product-overlay {
+    background: rgba(24, 18, 14, 0.72);
+  }
+}
