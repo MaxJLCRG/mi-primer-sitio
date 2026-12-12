@@ -9,52 +9,66 @@ export default function Home() {
 
       <Header />
 
-      {/* PORTADA */}
-      <section
-        id="inicio"
-        className="bg-[#f5f0e9] px-6 md:px-12 lg:px-20"
-      >
-        <div className="max-w-7xl mx-auto min-h-[600px] grid md:grid-cols-2 items-center gap-12 lg:gap-20 py-16 md:py-20">
 
-          {/* TEXTO */}
-          <div className="max-w-xl">
-            <span className="uppercase tracking-[4px] text-amber-800 text-xs font-semibold">
-              Café de especialidad
-            </span>
+    {/* PORTADA */}
+    <section
+      id="inicio"
+      className="hero-section relative isolate overflow-hidden px-6 md:px-12 lg:px-20"
+    >
+      {/* Luz ambiental */}
+      <div className="hero-glow hero-glow-one" aria-hidden="true" />
+      <div className="hero-glow hero-glow-two" aria-hidden="true" />
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold mt-6 leading-[1.08] tracking-tight">
-              Un buen café
-              <br />
-              cambia tu día.
-            </h1>
+      <div className="relative z-10 max-w-7xl mx-auto min-h-[600px] grid md:grid-cols-2 items-center gap-12 lg:gap-20 py-16 md:py-20">
 
-            <p className="text-stone-600 mt-6 text-base md:text-lg leading-relaxed max-w-md">
-              Disfrutá de nuestros cafés seleccionados y nuestra
-              pastelería artesanal en un espacio pensado para vos.
-            </p>
+        {/* TEXTO */}
+        <div className="max-w-xl hero-content">
+          <span className="inline-flex items-center gap-3 uppercase tracking-[4px] text-amber-800 text-xs font-semibold">
+            <span className="w-8 h-px bg-amber-700" />
+            Café de especialidad
+          </span>
 
-            <a
-              href="#menu"
-              className="inline-block mt-8 bg-[#30251f] text-white px-8 py-4 text-sm rounded-full hover:bg-amber-800 transition-colors duration-300"
-            >
-              Descubrir nuestro menú
-            </a>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold mt-6 leading-[1.08] tracking-tight">
+            Un buen café
+            <br />
+            <span className="hero-title-accent">cambia tu día.</span>
+          </h1>
+
+          <p className="text-stone-600 mt-6 text-base md:text-lg leading-relaxed max-w-md">
+            Disfrutá de nuestros cafés seleccionados y nuestra
+            pastelería artesanal en un espacio pensado para vos.
+          </p>
+
+          <a
+            href="#menu"
+            className="hero-button inline-flex items-center gap-3 mt-8 bg-[#30251f] text-white px-8 py-4 text-sm rounded-full font-medium"
+          >
+            Descubrir nuestro menú
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <div className="flex items-center gap-3 mt-10 text-stone-500 text-xs tracking-wider uppercase">
+            <span className="w-8 h-px bg-amber-700" />
+            Una experiencia para disfrutar
           </div>
-
-          {/* FOTOGRAFÍA */}
-          <div className="relative w-full aspect-[4/5] md:aspect-[5/4] max-h-[540px] overflow-hidden rounded-lg">
-            <Image
-              src="/images/cafe-portada.jpeg"
-              alt="Café de especialidad servido en una taza"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-
         </div>
-      </section>
+
+        {/* FOTOGRAFÍA */}
+        <div className="hero-image relative w-full aspect-[4/5] md:aspect-[5/4] max-h-[540px] overflow-hidden rounded-2xl">
+          <Image
+            src="/images/cafe-portada.jpeg"
+            alt="Café de especialidad servido en una taza"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 border border-white/20 rounded-2xl pointer-events-none" />
+        </div>
+
+      </div>
+    </section>
+
 
 
 
