@@ -116,3 +116,51 @@ body {
     transition: none;
   }
 }
+
+/* NAVEGACIÓN SUAVE ENTRE SECCIONES */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* SECCIÓN NOSOTROS */
+
+.about-image,
+.about-content {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease;
+}
+
+.about-image {
+  transition-delay: 100ms;
+}
+
+.about-content {
+  transition-delay: 250ms;
+}
+
+.about-image.about-visible,
+.about-content.about-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-image,
+  .about-content {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

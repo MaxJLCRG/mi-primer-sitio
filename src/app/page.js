@@ -2,14 +2,15 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import ProductMenu from "@/components/ProductMenu";
 import Footer from "@/components/Footer";
+import RevealOnScroll from "@/components/RevealOnScroll";
 
 export default function Home() {
   return (
     <main className="bg-[#faf7f2] text-[#30251f] min-h-screen">
 
       <Header />
-
-
+      <RevealOnScroll />
+      
     {/* PORTADA */}
     <section
       id="inicio"
@@ -69,61 +70,93 @@ export default function Home() {
       </div>
     </section>
 
+    {/* NOSOTROS */}
+    <section
+      id="nosotros"
+      className="relative overflow-hidden bg-[#faf7f2] px-6 md:px-16 lg:px-24 py-24 md:py-32"
+    >
+      <div className="max-w-7xl mx-auto">
 
+        {/* ENCABEZADO */}
+        <div className="text-center mb-16 md:mb-20">
+          <span className="inline-flex items-center gap-3 text-amber-800 uppercase tracking-[4px] text-xs font-semibold">
+            <span className="w-8 h-px bg-amber-700" />
+            Nuestra historia
+            <span className="w-8 h-px bg-amber-700" />
+          </span>
 
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold mt-6 tracking-tight leading-tight">
+            Mucho más que
+            <br className="sm:hidden" /> una cafetería
+          </h2>
 
+          <p className="text-stone-500 mt-5 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+            Un espacio donde el café, los sabores y los buenos momentos se encuentran.
+          </p>
+        </div>
 
-      {/* NOSOTROS */}
-      <section id="nosotros" className="bg-[#faf7f2] px-6 md:px-16 lg:px-24 py-24">
+        {/* CONTENIDO */}
+        <div className="grid md:grid-cols-2 items-center gap-12 lg:gap-24">
 
-        <div className="max-w-7xl mx-auto">
+          {/* FOTOGRAFÍA */}
+          <div className="about-image relative">
 
-          <div className="text-center mb-16">
-            <span className="text-amber-800 uppercase tracking-widest text-sm">
-              Nuestra historia
-            </span>
+            <div className="absolute -top-4 -left-4 w-24 h-24 border-t border-l border-amber-700/50 rounded-tl-2xl" />
 
-            <h2 className="text-4xl md:text-5xl font-bold mt-4">
-              Mucho más que una cafetería
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 items-center gap-12 lg:gap-20">
-
-            {/* IMAGEN */}
-            <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[5/4] md:aspect-[4/5] max-h-[580px] overflow-hidden rounded-2xl shadow-[0_25px_60px_rgba(48,37,31,0.12)]">
               <Image
                 src="/images/cafe-interior.jpeg"
                 alt="Interior cálido y acogedor de Café Central"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 hover:scale-105"
               />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#211b17]/25 to-transparent" />
             </div>
 
-            {/* TEXTO */}
-            <div className="max-w-xl">
-
-              <div className="w-16 h-1 bg-amber-600 mb-8"></div>
-
-              <p className="text-stone-700 text-xl leading-relaxed">
-                En Café Central creemos que los mejores momentos
-                comienzan con una buena taza de café.
-              </p>
-
-              <p className="text-stone-600 text-lg leading-relaxed mt-6">
-                Trabajamos con ingredientes seleccionados y
-                dedicación en cada preparación, para ofrecerte
-                una experiencia cálida, cercana y de calidad.
-              </p>
-
-            </div>
+            <div className="absolute -bottom-4 -right-4 w-24 h-24 border-b border-r border-amber-700/50 rounded-br-2xl" />
 
           </div>
 
+      {/* TEXTO */}
+      <div className="about-content max-w-xl md:pl-2">
+
+        <span className="text-amber-800 uppercase tracking-[3px] text-xs font-semibold">
+          La esencia de Café Central
+        </span>
+
+        <div className="w-16 h-px bg-amber-700 mt-6 mb-8" />
+
+        <h3 className="text-3xl md:text-4xl font-semibold leading-snug tracking-tight">
+          Los mejores momentos comienzan con algo simple.
+        </h3>
+
+        <p className="text-stone-600 text-lg leading-relaxed mt-7">
+          En Café Central creemos que los mejores momentos
+          comienzan con una buena taza de café.
+        </p>
+
+        <p className="text-stone-600 text-base md:text-lg leading-relaxed mt-5">
+          Trabajamos con ingredientes seleccionados y dedicación
+          en cada preparación, para ofrecerte una experiencia
+          cálida, cercana y de calidad.
+        </p>
+
+        {/* FRASE DESTACADA */}
+        <div className="mt-10 pl-6 border-l-2 border-amber-700">
+          <p className="text-[#93632f] text-lg italic leading-relaxed">
+            "Cada taza tiene una historia. Nos encanta ser parte de la tuya."
+          </p>
         </div>
 
-      </section>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
 
 
       {/* MENU */}
