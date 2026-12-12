@@ -193,6 +193,7 @@ html {
   width: min(900px, 100%);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #faf7f2;
   border-radius: 22px;
   box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
@@ -206,6 +207,31 @@ html {
 .product-detail-expanded {
   opacity: 1;
   transform: scale(1);
+}
+
+/* El botón queda accesible aunque se desplace el contenido de la ficha. */
+.product-detail-close {
+  position: sticky;
+  top: 12px;
+  z-index: 30;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+  padding-right: 16px;
+  overflow: visible;
+}
+
+.product-detail-image {
+  height: 220px;
+  max-height: 260px;
+}
+
+@media (min-width: 768px) {
+  .product-detail-image {
+    height: auto;
+    min-height: 480px;
+    max-height: none;
+  }
 }
 
 @media (max-width: 767px) {
