@@ -10,7 +10,7 @@ export default function Home() {
 
       <Header />
       <RevealOnScroll />
-      
+
     {/* PORTADA */}
     <section
       id="inicio"
@@ -199,7 +199,18 @@ export default function Home() {
                 <p className="text-amber-800 text-sm font-semibold uppercase tracking-wider">
                   Dirección
                 </p>
-
+                <div className="mt-6 mb-8 overflow-hidden rounded-xl shadow-sm">
+                  <iframe
+                    title="Ubicación de Café Central"
+                    src="https://maps.google.com/maps?q=Av.%20Santa%20Fe%201850%2C%20Recoleta%2C%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="240"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
                 <p className="text-stone-700 mt-2 text-lg">
                   Av. Santa Fe 1850
                 </p>
