@@ -59,15 +59,18 @@ export default function Header() {
     };
 
     const headerClass = `
-    sticky top-4 z-50 grid grid-cols-1
-    md:grid-cols-[1fr_auto_1fr] items-center gap-4
-    px-4 sm:px-6 md:px-8 lg:px-12 py-3 md:py-4
-    text-white
-    transition-[width,max-width,border-radius,background-color,box-shadow] duration-500 ease-in-out
-    ${scrolled
-            ? "w-[calc(100%-24px)] md:w-[calc(100%-64px)] max-w-7xl mx-auto rounded-2xl md:rounded-full bg-[#211b17]/95 backdrop-blur-md shadow-2xl border border-white/10"
-            : "w-full rounded-none bg-[#211b17]"
-        }
+        sticky top-0 z-50
+        grid grid-cols-1 md:grid-cols-[1fr_auto_1fr]
+        items-center gap-4
+        px-4 sm:px-6 md:px-8 lg:px-12 py-3 md:py-4
+        text-white
+        transition-[width,max-width,border-radius,background-color,box-shadow,top]
+        duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]
+    ${
+        scrolled
+        ? "fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] md:w-[calc(100%-64px)] max-w-7xl rounded-2xl md:rounded-full bg-[#211b17]/95 backdrop-blur-md shadow-2xl border border-white/10"
+        : "relative w-full max-w-none rounded-none bg-[#211b17]"
+    }
     `;
 
     return (
@@ -136,8 +139,8 @@ export default function Header() {
                     id="mobile-navigation"
                     aria-hidden={!menuOpen}
                     className={`absolute right-0 top-full mt-3 w-52 bg-[#30251f] rounded-xl shadow-2xl p-3 flex flex-col gap-1 overflow-hidden origin-top transition-all duration-300 ease-in-out md:hidden ${menuOpen
-                            ? "max-h-96 opacity-100 translate-y-0"
-                            : "max-h-0 opacity-0 -translate-y-2 pointer-events-none"
+                        ? "max-h-96 opacity-100 translate-y-0"
+                        : "max-h-0 opacity-0 -translate-y-2 pointer-events-none"
                         }`}
                 >
                     {links.map((link, index) => (
@@ -156,8 +159,8 @@ export default function Header() {
                                     : "0ms",
                             }}
                             className={`p-3 rounded-lg hover:bg-white/10 transition-all duration-300 ${menuOpen
-                                    ? "opacity-100 translate-x-0"
-                                    : "opacity-0 -translate-x-2"
+                                ? "opacity-100 translate-x-0"
+                                : "opacity-0 -translate-x-2"
                                 }`}
                         >
                             {link.label}
