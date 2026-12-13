@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Header from "@/components/Header";
 import ProductMenu from "@/components/ProductMenu";
 import Footer from "@/components/Footer";
@@ -40,13 +41,25 @@ export default function Home() {
             pastelería artesanal en un espacio pensado para vos.
           </p>
 
-          <a
-            href="#menu"
-            className="hero-button inline-flex items-center gap-3 mt-8 bg-[#30251f] text-white px-8 py-4 text-sm rounded-full font-medium"
-          >
-            Descubrir nuestro menú
-            <span aria-hidden="true">→</span>
-          </a>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-8">
+
+            <Link
+              href="/carta"
+              className="hero-button inline-flex items-center justify-center gap-3 bg-[#30251f] text-white px-8 py-4 text-sm rounded-full font-medium"
+            >
+              Descubrir nuestro menú
+              <span aria-hidden="true">→</span>
+            </Link>
+
+            <Link
+              href="/#menu"
+              className="inline-flex items-center justify-center gap-3 border border-[#30251f] text-[#30251f] px-8 py-4 text-sm rounded-full font-medium transition-colors duration-300 hover:bg-[#30251f] hover:text-white"
+            >
+              Nuestros favoritos
+              <span aria-hidden="true">↓</span>
+            </Link>
+
+          </div>
 
           <div className="flex items-center gap-3 mt-10 text-stone-500 text-xs tracking-wider uppercase">
             <span className="w-8 h-px bg-amber-700" />

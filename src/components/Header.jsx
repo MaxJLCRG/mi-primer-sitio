@@ -1,28 +1,46 @@
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
     const links = [
         { href: "#inicio", label: "Inicio" },
         { href: "#nosotros", label: "Nosotros" },
         { href: "#menu", label: "Menú" },
+        { href: "/carta", label: "Carta completa", isPage: true },
         { href: "#contacto", label: "Contacto" },
     ];
 
-    // Cerrar el menú móvil
+    // Detectar desplazamiento
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 60);
+        };
+
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
+
     const closeMenu = () => {
         setMenuOpen(false);
     };
 
-    // Navegar suavemente hasta una sección
+    // Navegación entre secciones
     const navigateToSection = (event, href) => {
         event.preventDefault();
-
         closeMenu();
+
+        if (window.location.pathname !== "/") {
+            window.location.href = `/${href}`;
+            return;
+        }
 
         const section = document.getElementById(href.substring(1));
 
@@ -40,12 +58,24 @@ export default function Header() {
         });
     };
 
+    const headerClass = `
+    sticky top-4 z-50 grid grid-cols-1
+    md:grid-cols-[1fr_auto_1fr] items-center gap-4
+    px-4 sm:px-6 md:px-8 lg:px-12 py-3 md:py-4
+    text-white
+    transition-[width,max-width,border-radius,background-color,box-shadow] duration-500 ease-in-out
+    ${scrolled
+            ? "w-[calc(100%-24px)] md:w-[calc(100%-64px)] max-w-7xl mx-auto rounded-2xl md:rounded-full bg-[#211b17]/95 backdrop-blur-md shadow-2xl border border-white/10"
+            : "w-full rounded-none bg-[#211b17]"
+        }
+    `;
+
     return (
-        <header className="relative z-50 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6 md:px-8 lg:px-12 py-3 md:py-4 bg-[#211b17] text-white">
+        <header className={headerClass}>
 
             {/* LOGO */}
             <a
-                href="#inicio"
+                href="/#inicio"
                 onClick={(event) => navigateToSection(event, "#inicio")}
                 className="flex items-center justify-center md:justify-start shrink-0"
                 aria-label="Café Central - Inicio"
@@ -58,15 +88,17 @@ export default function Header() {
             </a>
 
             {/* NAVEGACIÓN PARA COMPUTADORAS */}
-            <nav className="hidden md:flex items-center justify-center gap-7 lg:gap-9 text-base font-medium">
+            <nav className="hidden md:flex items-center justify-center gap-5 lg:gap-7 text-sm lg:text-base font-medium">
                 {links.map((link) => (
                     <a
                         key={link.href}
-                        href={link.href}
-                        onClick={(event) =>
-                            navigateToSection(event, link.href)
+                        href={link.isPage ? link.href : `/${link.href}`}
+                        onClick={
+                            link.isPage
+                                ? closeMenu
+                                : (event) => navigateToSection(event, link.href)
                         }
-                        className="hover:text-amber-400 transition-colors duration-300"
+                        className="whitespace-nowrap hover:text-amber-400 transition-colors duration-300"
                     >
                         {link.label}
                     </a>
@@ -78,11 +110,9 @@ export default function Header() {
 
                 {/* CONTACTO */}
                 <a
-                    href="#contacto"
-                    onClick={(event) =>
-                        navigateToSection(event, "#contacto")
-                    }
-                    className="bg-amber-600 px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-amber-500 transition-colors duration-300"
+                    href="/#contacto"
+                    onClick={(event) => navigateToSection(event, "#contacto")}
+                    className="bg-amber-600 px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-amber-500 transition-colors duration-300 whitespace-nowrap"
                 >
                     Contactanos
                 </a>
@@ -106,17 +136,19 @@ export default function Header() {
                     id="mobile-navigation"
                     aria-hidden={!menuOpen}
                     className={`absolute right-0 top-full mt-3 w-52 bg-[#30251f] rounded-xl shadow-2xl p-3 flex flex-col gap-1 overflow-hidden origin-top transition-all duration-300 ease-in-out md:hidden ${menuOpen
-                            ? "max-h-72 opacity-100 translate-y-0"
+                            ? "max-h-96 opacity-100 translate-y-0"
                             : "max-h-0 opacity-0 -translate-y-2 pointer-events-none"
                         }`}
                 >
                     {links.map((link, index) => (
                         <a
                             key={link.href}
-                            href={link.href}
+                            href={link.isPage ? link.href : `/${link.href}`}
                             tabIndex={menuOpen ? 0 : -1}
-                            onClick={(event) =>
-                                navigateToSection(event, link.href)
+                            onClick={
+                                link.isPage
+                                    ? closeMenu
+                                    : (event) => navigateToSection(event, link.href)
                             }
                             style={{
                                 transitionDelay: menuOpen
