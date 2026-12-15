@@ -33,7 +33,9 @@ export default function Home() {
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold mt-6 leading-[1.08] tracking-tight">
             Un buen café
             <br />
-            <span className="hero-title-accent">cambia tu día.</span>
+            <span className="hero-title-accent font-[family-name:var(--font-parisienne)] font-normal">
+              cambia tu día.
+            </span>
           </h1>
 
           <p className="text-stone-600 mt-6 text-base md:text-lg leading-relaxed max-w-md">
@@ -135,7 +137,7 @@ export default function Home() {
       {/* TEXTO */}
       <div className="about-content max-w-xl md:pl-2">
 
-        <span className="text-amber-800 uppercase tracking-[3px] text-xs font-semibold">
+        <span className="font-[family-name:var(--font-parisienne)] text-2xl font-normal text-amber-800">
           La esencia de Café Central
         </span>
 
@@ -193,7 +195,7 @@ export default function Home() {
               Vení a vivir la experiencia
             </h2>
 
-            <p className="text-stone-600 mt-5 text-lg">
+            <p className="font-[family-name:var(--font-parisienne)] text-2xl font-normal text-stone-600 mt-5">
               Un buen café siempre es una buena idea.
             </p>
           </div>

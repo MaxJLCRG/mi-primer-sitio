@@ -19,14 +19,18 @@ export default function CartaPage() {
 
                     {/* Encabezado */}
                     <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b-2 border-[#392d1c] pb-8 mb-12">
-                        <div>
-                            <p className="text-sm tracking-[0.3em] uppercase mb-3 text-amber-800">
-                                Café Central · Café de especialidad
-                            </p>
+                    <div>
+                        <p className="font-[family-name:var(--font-parisienne)] text-3xl text-amber-800 mb-2">
+                            Nuestros sabores
+                        </p>
 
-                            <h1 className="text-5xl md:text-7xl font-black tracking-tight">
-                                Nuestra carta
-                            </h1>
+                        <p className="text-sm tracking-[0.3em] uppercase mb-3 text-amber-800">
+                            Café Central · Café de especialidad
+                        </p>
+
+                        <h1 className="text-5xl md:text-7xl font-black tracking-tight">
+                            Nuestra carta
+                        </h1>
 
                             <p className="mt-4 text-stone-600">
                                 Sabores para disfrutar cada momento.

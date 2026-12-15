@@ -12,6 +12,7 @@ export default function Header() {
         { href: "#nosotros", label: "Nosotros" },
         { href: "#menu", label: "Menú" },
         { href: "/carta", label: "Carta completa", isPage: true },
+        { href: "/eventos", label: "Eventos", isPage: true },
         { href: "#contacto", label: "Contacto" },
     ];
 
