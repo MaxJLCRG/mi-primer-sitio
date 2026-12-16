@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FaInstagram, FaFacebookF } from "react-icons/fa";
 
 export default function Footer() {
@@ -64,8 +65,41 @@ export default function Footer() {
 
                 </div>
 
-                <div className="border-t border-white/10 mt-10 pt-6 text-center text-sm text-stone-500">
-                    © 2026 Café Central. Todos los derechos reservados.
+                <div className="border-t border-white/10 mt-10 pt-6 text-center">
+
+                    <p className="text-sm text-stone-500">
+                        © 2026 Café Central. Todos los derechos reservados.
+                    </p>
+
+                    <div className="mt-7 flex flex-col items-center gap-2">
+
+                        <p className="text-xs text-stone-400">
+                            ¿Necesitás una página web para tu negocio?
+                        </p>
+
+                        <p className="text-sm text-stone-300">
+                            Diseñado y desarrollado por
+                        </p>
+
+                        <Image
+                            src="/images/LogoJL.png"
+                            alt="JL - Jiménez Lozano"
+                            width={220}
+                            height={147}
+                            className="w-40 h-auto mix-blend-screen"
+                            priority
+                        />
+
+                        <p className="text-xs font-semibold tracking-[0.25em] text-stone-300">
+                            JIMÉNEZ LOZANO
+                        </p>
+
+                        <p className="text-xs text-stone-500">
+                            Diseño web · Desarrollo digital
+                        </p>
+
+                    </div>
+
                 </div>
 
             </div>
