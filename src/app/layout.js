@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 
 import "./globals.css";
+import ScrollResistance from "@/components/ScrollResistance";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -34,6 +35,12 @@ export const metadata = {
   description:
     "Descubrí Café Central: café de especialidad, pastelería artesanal y un espacio cálido para disfrutar cada momento.",
   applicationName: "Café Central",
+
+  robots: {
+    index: false,
+    follow: false,
+  },
+
   openGraph: {
     title: "Café Central | Café de especialidad",
     description:
@@ -41,6 +48,22 @@ export const metadata = {
     siteName: "Café Central",
     locale: "es_AR",
     type: "website",
+    images: [
+      {
+        url: "/images/cafe-central-social.png",
+        width: 1200,
+        height: 630,
+        alt: "Café de especialidad en una taza de cerámica artesanal.",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Café Central | Café de especialidad",
+    description:
+      "Café de especialidad y pastelería artesanal en un espacio pensado para vos.",
+    images: ["/images/cafe-central-social.png"],
   },
 };
 
@@ -50,7 +73,11 @@ export default function RootLayout({ children }) {
       lang="es"
       className={`${cormorant.variable} ${montserrat.variable} ${parisienne.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ScrollResistance>
+          {children}
+        </ScrollResistance>
+      </body>
     </html>
   );
 }

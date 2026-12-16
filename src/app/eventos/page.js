@@ -2,6 +2,15 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+
+
+export const metadata = {
+    title: "Eventos y experiencias",
+    description: "Descubrí los eventos de Café Central: catas de café, talleres de latte art, experiencias de barismo y encuentros para disfrutar del café.",
+};
+
+
+
 const eventos = [
     {
         numero: "01",

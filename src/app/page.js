@@ -4,11 +4,19 @@ import Header from "@/components/Header";
 import ProductMenu from "@/components/ProductMenu";
 import Footer from "@/components/Footer";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import FAQ from "@/components/FAQ";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+
+export const metadata = {
+  title: "Café de especialidad",
+  description:
+    "Descubrí Café Central: café de especialidad, pastelería artesanal y un espacio cálido en Recoleta, Buenos Aires. Vení a disfrutar cada momento.",
+};
 
 export default function Home() {
   return (
     <main className="bg-[#faf7f2] text-[#30251f] min-h-screen">
-
+      <LocalBusinessSchema />
       <Header />
       <RevealOnScroll />
 
@@ -177,6 +185,12 @@ export default function Home() {
       {/* MENU */}
       <ProductMenu />
 
+      {/* PREGUNTAS FRECUENTES */}
+      <FAQ />
+
+      {/* CONTACTO */}
+      <section
+        id="contacto"/>
 
       {/* CONTACTO */}
       <section

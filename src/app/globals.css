@@ -307,3 +307,7 @@ html {
     background: rgba(24, 18, 14, 0.72);
   }
 }
+
+html {
+  overscroll-behavior-y: contain;
+}

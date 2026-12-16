@@ -3,11 +3,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import carta from "@/data/carta";
 
+
 export const metadata = {
     title: "Nuestra carta",
     description:
-        "Descubrí la carta completa de Café Central: café de especialidad, pastelería, infusiones y mucho más.",
+        "Explorá la carta de Café Central: café de especialidad, espresso, cappuccino, pastelería artesanal, infusiones y opciones para cada momento.",
 };
+
 
 export default function CartaPage() {
     return (
